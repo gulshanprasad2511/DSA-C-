@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Web Page</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            transition: background-color 0.5s ease;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            background-color: #6200ee;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #3700b3;
+            transform: scale(1.05);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        #message {
+            margin-top: 20px;
+            min-height: 24px;
+            font-weight: 600;
+            color: #03dac6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Hello World!</h1>
+        <p>This page uses HTML for structure, CSS for design, and JS for logic.</p>
+        
+        <button id="magicBtn">Change Background</button>
+        
+        <p id="message"></p>
+    </div>
+
+    <script>
+        const btn = document.getElementById('magicBtn');
+        const msg = document.getElementById('message');
+
+        btn.addEventListener('click', () => {
+            // Generate a random HEX color
+            const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+            
+            // Apply the color to the body
+            document.body.style.backgroundColor = randomColor;
+            
+            // Update the message
+            msg.textContent = "Color changed to: " + randomColor.toUpperCase();
+        });
+    </script>
+
+</body>
+</html>
